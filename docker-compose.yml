@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  ai-study-buddy:
+    build: .
+    container_name: ai-study-buddy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+      - ./models_cache:/app/models_cache
+    environment:
+      - TRANSFORMERS_CACHE=/app/models_cache
+    restart: unless-stopped
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload

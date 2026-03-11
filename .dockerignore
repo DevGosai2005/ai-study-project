@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.env
+.git
+.gitignore
+README.md
+Dockerfile
+.dockerignore
+*.log
+models_cache/*
+!models_cache/.gitkeep
